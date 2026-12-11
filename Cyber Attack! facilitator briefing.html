@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Attack! facilitator briefing</title>
+<meta name="claude:search" content="A facilitator's briefing for running the IT Management Simulation: Cyber Attack! with a class. It walks through the 20-minute attack sequence on an interactive evidence board, the best decision path, run-day setup steps, the 19 pieces of collectible information and debrief plans. Styled like a security operations control room with steel panels and alarm-red accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a professor's pre-class briefing, dense and scannable
+   IDEA a security operations incident board: timeline rail, evidence columns, runbook
+   PICTURE the H1 vs H1* evidence board that evolves as you step through the 20 minutes
+   COLOUR steel panel ground, black ink, white panels, alarm red accent, slate blue for H1*
+   TYPE Inter Tight 700 display + Inter text
+   LAYOUT laptop: title row, then board full width; phone: title, board, stage controls */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--ink:light-dark(#0d0f11,#e9edf0);--panel:light-dark(#fff,#20252a);--mut:light-dark(#4d5761,#9aa5af);--line:light-dark(#b9c2ca,#353c43);--red:light-dark(#d81f14,#ff5a4f);--blue:light-dark(#1d5b8f,#7fb6e6);--soft:light-dark(#eef1f3,#1b2024);--ok:light-dark(#1d7a46,#5fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.2vw,34px);text-wrap:balance;margin-bottom:8px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 10px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.lede{color:var(--mut);max-width:70ch;margin-bottom:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12px;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;white-space:nowrap}
+nav.top a{color:inherit;text-decoration:none;font-size:14px;font-weight:600;padding:8px 10px;border-radius:6px;flex:none}
+nav.top a:hover{background:color-mix(in srgb,var(--bg) 18%,transparent)}
+nav.top .live{color:var(--red);flex:none;padding:8px 10px 8px 0;font-weight:700;font-size:14px}
+@media(max-width:900px){nav.top{position:static}}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:22px}
+.head h1{font-size:clamp(32px,4.4vw,50px);text-wrap:balance}
+.head p{color:var(--mut);margin-top:10px;max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.fact b{display:block;font-family:"Inter Tight";font-size:22px;line-height:1.1;white-space:nowrap}
+.fact span{font-size:13px;color:var(--mut)}
+@media(max-width:760px){.head{grid-template-columns:1fr}}
+</style>
+<nav class="top" aria-label="Sections"><span class="live">● ORC incident</span><a href="#board">Evidence board</a><a href="#run">Run day</a><a href="#cast">Cast</a><a href="#path">Best path</a><a href="#info">Info A–S</a><a href="#after">Survey &amp; statement</a><a href="#debrief">Debrief</a><a href="#notes">Prep &amp; watch-outs</a></nav>
+
+<section class="band" id="board"><div class="wrap">
+<div class="head">
+<div><h1>Cyber Attack! facilitator briefing</h1>
+<p>Students play Jill Bradley, the CTO of OnlineRetailCo (ORC), who is six months into the job and has flown to New York for a Wall Street analyst meeting. At 8:23 a.m. New York time (5:23 a.m. in Seattle) her phone rings. Step through the attack below to see how the evidence shifts.</p></div>
+<div class="facts">
+<div class="fact"><b>20 min</b><span>attack timer (or 30 / 40)</span></div>
+<div class="fact"><b>25–30</b><span>minutes of play in total</span></div>
+<div class="fact"><b>25–45</b><span>minutes of debrief</span></div>
+<div class="fact"><b>19</b><span>collectible facts (A–S), and the top Path Score</span></div>
+</div>
+</div>
+
+<style>
+.board{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-bottom:1px solid var(--line);background:var(--soft)}
+.rail button{flex:1 0 8.4em;scroll-snap-align:start;border:0;border-right:1px solid var(--line);background:none;color:var(--ink);padding:10px 10px 12px;text-align:left;min-height:64px;position:relative}
+.rail button small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.rail button span{font-size:14px;font-weight:600;line-height:1.25;display:block}
+.rail button[aria-current=step]{background:var(--panel)}
+.rail button[aria-current=step]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--red)}
+.bbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:0}
+.story{padding:20px;border-right:1px solid var(--line)}
+.story h3{font-size:22px}
+.story .who{font-size:14px;color:var(--mut);margin-bottom:10px}
+.story .teach{margin-top:12px;padding:10px 12px;border-left:4px solid var(--red);background:var(--soft);font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.col{padding:16px 18px}
+.col+.col{border-left:1px solid var(--line)}
+.col h4{margin:0 0 4px;font:700 16px "Inter Tight",sans-serif}
+.col .def{font-size:13px;color:var(--mut);margin-bottom:12px;min-height:3.2em}
+.h1 h4{color:var(--red)}.h1s h4{color:var(--blue)}
+.ev{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:14.5px;line-height:1.4;transition:opacity .3s}
+.h1 .ev{border-left:4px solid var(--red)}.h1s .ev{border-left:4px solid var(--blue)}
+.ev.new{box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 35%,transparent)}
+.ev.neg{opacity:.55;text-decoration:line-through;text-decoration-color:var(--red)}
+.ev.neg::after{content:" negated";text-decoration:none;display:inline-block;margin-left:6px;font-size:12px;font-weight:700;color:var(--red)}
+.ev .src{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.ctrl{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:12px 18px;border-top:1px solid var(--line);background:var(--soft)}
+.ctrl button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600}
+.ctrl button.go{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.ctrl .tally{font-size:14px;color:var(--mut);text-align:center}
+@media(max-width:860px){.bbody{grid-template-columns:1fr}.story{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:520px){.cols{grid-template-columns:1fr}.col+.col{border-left:0;border-top:1px solid var(--line)}.col .def{min-height:0}}
+</style>
+<div class="board">
+<div class="rail" id="rail" role="tablist" aria-label="Attack stages"></div>
+<div class="bbody">
+<div class="story" id="story"></div>
+<div class="cols">
+<div class="col h1"><h4>H1: coordinated attack with intrusion</h4><div class="def">DDoS, taunting emails and the fulfillment crash are all one attack, and hackers are inside.</div><div id="evH1"></div></div>
+<div class="col h1s"><h4>H1*: no intrusion, coincidence</h4><div class="def">The DDoS and emails are real, but the fulfillment crash is unrelated and only happened at the same time.</div><div id="evH2"></div></div>
+</div>
+</div>
+<div class="ctrl"><button id="prev" type="button">← Previous</button><div class="tally" id="tally"></div><button id="next" class="go" type="button">Next stage →</button></div>
+</div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+ol.steps li:last-child{border-bottom:0}
+ol.steps label{display:contents;cursor:pointer}
+ol.steps input{appearance:none;width:30px;height:30px;border:2px solid var(--ink);border-radius:6px;margin:2px 0 0;display:grid;place-items:center;cursor:pointer}
+ol.steps input::before{content:counter(s);font-weight:700;font-size:14px}
+ol.steps input:checked{background:var(--ok);border-color:var(--ok)}
+ol.steps input:checked::before{content:"✓";color:#fff}
+ol.steps li:has(input:checked) .t{color:var(--mut);text-decoration:line-through}
+.t b{display:block}
+.t span{font-size:14px;color:var(--mut)}
+.mini{font-size:14px;color:var(--mut)}
+.reset{margin-top:10px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+</style>
+<section class="band" id="run" style="background:var(--panel)"><div class="wrap">
+<h2>Run-day sequence for the facilitator</h2>
+<p class="lede">The simulation is a single-player experience; Standard mode needs at least three players because statements are peer-reviewed. Tick steps off as you go in class (your ticks stay in this browser only).</p>
+<div class="two">
+<div class="panel"><h3>In the Manage Simulation console</h3>
+<ol class="steps" id="steps"></ol>
+<button class="reset" id="rst" type="button">Clear ticks</button></div>
+<div>
+<div class="panel" style="margin-bottom:20px"><h3>Pick a play mode</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Mode</th><th>Includes</th><th>Timing</th><th>Use when</th></tr></thead><tbody>
+<tr><td><b>Standard</b></td><td>Attack, survey, statement, peer review (default 3 peers)</td><td>Synchronous only</td><td>Live class; gives you rated statements to debrief</td></tr>
+<tr><td><b>Attack + Statement</b></td><td>Attack, survey, statement; no peer review</td><td>Sync or async</td><td>Homework, but you still want statements to show</td></tr>
+<tr><td><b>Attack Only</b></td><td>Attack and survey</td><td>Sync or async</td><td>Short slot; the debrief carries communication</td></tr>
+</tbody></table></div></div>
+<div class="panel"><h3>Before students click Run</h3>
+<p class="mini">Only one run can be live at a time, and there are <b>no replays</b>: a student who starts must finish in one sitting. The longer 30 or 40 minute timer slows the text too, which helps non-native English speakers and students who need accommodations, but it lowers the pressure. Ask students to restart their machines, use one browser with one tab, clear their cache and close other programs.</p>
+<p class="mini" style="margin:0">Tech support from HBP: techhelp@hbsp.harvard.edu, +1 800 810 8858 (outside the US and Canada: +1 617 783 7700).</p></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:10px}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-top:4px solid var(--c,var(--line))}
+.p b{font-family:"Inter Tight";font-size:17px}
+.p .r{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.p p{font-size:14.5px;margin:0;line-height:1.45}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<section class="band" id="cast"><div class="wrap">
+<h2>Who calls Bradley, and what each one brings</h2>
+<p class="lede">These are the names to know before you debrief. The colour shows whether a person helps the diagnosis, distracts from it, or pushes a priority.</p>
+<div class="key"><span><i style="background:var(--ok)"></i>Helps diagnosis</span><span><i style="background:var(--red)"></i>Distraction or premature fix</span><span><i style="background:var(--blue)"></i>Sets a priority or constraint</span></div>
+<div class="cast" id="castGrid"></div>
+</div></section>
+
+<style>
+.route{display:flex;flex-wrap:wrap;gap:0;margin:8px 0 22px}
+.stop{flex:1 1 9em;position:relative;padding:34px 10px 0 0}
+.stop::before{content:"";position:absolute;top:12px;left:0;right:0;height:6px;background:var(--red)}
+.stop::after{content:"";position:absolute;top:4px;left:0;width:22px;height:22px;border-radius:50%;background:var(--panel);border:5px solid var(--ink)}
+.stop b{display:block;font-size:14.5px;line-height:1.3}
+.stop span{font-size:13px;color:var(--mut)}
+.dec{counter-reset:d}
+.dec details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.dec summary{cursor:pointer;padding:14px 16px;font-weight:600;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:44px}
+.dec summary .tag{background:color-mix(in srgb,var(--ok) 14%,var(--panel));border-color:var(--ok)}
+.dec .bd{padding:0 16px 14px;font-size:15px}
+.dec .bd p{margin-bottom:8px}
+</style>
+<section class="band" id="path" style="background:var(--panel)"><div class="wrap">
+<h2>The best path keeps diagnosis ahead of action</h2>
+<p class="lede">The Path Score (facilitator side only, maximum 19) measures how close each student's sequence of choices came to this route. Other good paths can be argued, but most sit close to it. The teaching note treats the conference call as the right moment for Jensen's experiment.</p>
+<div class="route" id="route"></div>
+<div class="dec" id="decisions"></div>
+</div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.filters button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14px;font-weight:600}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(17em,1fr));gap:10px}
+.ci{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px}
+.ci .L{font:700 26px/1 "Inter Tight";color:var(--red)}
+.ci .m{font-size:12px;color:var(--mut);font-weight:600;margin-bottom:3px}
+.ci p{font-size:14.5px;margin:0;line-height:1.42}
+</style>
+<section class="band" id="info"><div class="wrap">
+<h2>The 19 pieces of collectible information</h2>
+<p class="lede">Students see on their Results page how many of A–S they found. The Path Score also counts the order they found them in, so it can come out lower than the student's own count. In the ideal path they arrive roughly in alphabetical order. Some paths never reach a few of them, most importantly R (Buell's confession).</p>
+<div class="filters" id="filters"></div>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;margin:10px 0 20px}
+.o{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.o b{font-family:"Inter Tight";font-size:17px;display:block;margin-bottom:4px}
+.o .pm{font-size:14px;margin:4px 0 0}
+.o .pm em{font-style:normal;font-weight:700}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.rule div{padding:12px 14px;border-radius:10px;border:1px solid var(--line);font-size:15px}
+.rule .a{border-left:5px solid var(--red)}.rule .b{border-left:5px solid var(--blue)}
+@media(max-width:600px){.rule{grid-template-columns:1fr}}
+ul.tight{margin:6px 0 0;padding-left:20px}
+ul.tight li{margin-bottom:5px}
+</style>
+<section class="band" id="after" style="background:var(--panel)"><div class="wrap">
+<h2>After the timer: survey, statement, peer review</h2>
+<p class="lede">At the 20-minute mark everyone moves on to the survey, whether they finished the attack or not. Not finishing is expected.</p>
+<div class="two">
+<div>
+<h3>Survey 1: intruders and a data breach?</h3>
+<p>Four choices: intruders and a breach, intruders but no breach, no intruders and no breach, or unsure. <b>“Unsure” is the most defensible answer.</b> Students who never reach Buell's confession should lean toward H1. The weakest answer is “intruders but no breach”: nothing in the simulation suggests an intrusion was contained.</p>
+<h3 style="margin-top:18px">Survey 2: what to recommend to CEO Rachel Binmore</h3>
+<p>There is no right answer, only trade-offs. Which option is best depends on how likely you think an intrusion is.</p>
+</div>
+<div class="opt" style="margin-top:0">
+<div class="o"><b>Shut down and rebuild</b>Rebuild from development files; the company is down for 3–4 days.<p class="pm"><em>+</em> Best guard against a “time bomb” left behind. <em>−</em> Very disruptive, and forces a public explanation. Best choice if intruders did leave something.</p></div>
+<div class="o"><b>Build a mirror site, then cut over</b>New hardware built from development files; no shutdown.<p class="pm"><em>+</em> The middle way, with no disruption. <em>−</em> The bomb could go off during the build time.</p></div>
+<div class="o"><b>Restore and keep investigating</b>No shutdown, rebuild or mirror.<p class="pm"><em>+</em> No disruption. <em>−</em> Risks a later serious event. Best choice if there were no intruders.</p></div>
+</div>
+</div>
+<h3 style="margin-top:8px">The analyst question</h3>
+<p>Imagine an analyst saying: your site was down this morning and there are rumours of trouble at ORC, so what happened? Students write a three or four sentence answer. The two failure modes:</p>
+<div class="rule"><div class="a"><b>Too alarming</b> → the stock price crashes. Peers rate how likely the statement is to make them sell.</div><div class="b"><b>Says too much</b> → a false material disclosure and legal trouble. Peers rate how likely it is to look misleading later.</div></div>
+<p style="margin-top:14px">Strong statements avoid scare words, stay truthful, claim no more than is known, avoid inviting follow-up questions, and never boast of defences in a way that dares hackers to return. Peer ratings run on a scale from “Not at all likely” through “Neutral” to “Very likely”. Results pages show the average, each rating and comments, all anonymous.</p>
+</div></section>
+
+<style>
+.tl{display:flex;height:54px;border-radius:8px;overflow:hidden;margin:6px 0 8px;border:1px solid var(--line)}
+.tl div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;padding:0 4px;text-align:center;line-height:1.15;border-right:2px solid var(--panel)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600}
+.tabs button[aria-selected=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.blk{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.blk .mins{font:700 22px/1.1 "Inter Tight";white-space:nowrap}
+.blk .mins small{display:block;font:600 12px Inter;color:var(--mut)}
+.q{background:var(--soft);border-left:4px solid var(--ink);padding:8px 12px;margin:8px 0;font-size:15px}
+.boards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:20px}
+.wb{background:var(--panel);border:2px solid var(--ink);border-radius:6px;padding:14px 16px}
+.wb ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+@media(max-width:700px){.boards{grid-template-columns:1fr}.blk{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="band" id="debrief"><div class="wrap">
+<h2>Debrief plans</h2>
+<p class="lede">Open by projecting Class Results. Expect cheers and groans; let them settle, then build two board lists out of what students say.</p>
+<div class="tabs" role="tablist" id="dtabs">
+<button role="tab" aria-selected="true" data-d="d45" type="button">45 minutes (recommended)</button>
+<button role="tab" aria-selected="false" data-d="d30" type="button">30 minutes</button>
+<button role="tab" aria-selected="false" data-d="dx" type="button">Extra time</button>
+</div>
+<div class="panel" id="dpanel"></div>
+<div class="boards">
+<div class="wb"><h3>Board 1: managing the crisis</h3><ul><li>Stay rational and keep panic and fear in check</li><li>Avoid wishful thinking and don't lock onto your first hypothesis</li><li>Protect the conditions for diagnosis</li><li>No panic shutdown</li><li>Diagnose, then conclude, then act, in that order</li><li>Use your team's expertise</li><li>Screen out distractions</li><li>Track what you know apart from what you assume</li><li>Prepare and rehearse before an attack</li></ul></div>
+<div class="wb"><h3>Board 2: external communication</h3><ul><li>No scary words</li><li>Keep it true</li><li>Say no more than you must</li><li>Don't invite follow-up questions</li><li>Don't dare hackers to come back</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:14px}
+.warn{border-left:5px solid var(--red)}
+</style>
+<section class="band" id="notes" style="background:var(--panel)"><div class="wrap">
+<h2>Pre-briefing, pairing and watch-outs</h2>
+<div class="three">
+<div class="panel"><h3>Tell students before play (5 min)</h3><p>Send them to the Prepare tab and summarise the situation. Then plant two facts:</p><ul class="tight"><li>A DDoS attack is not an intrusion. One is pounding on the front door, the other is getting inside to take things.</li><li>DDoS attacks are very common, and ORC's defences usually handle them without trouble.</li></ul><p style="margin-top:10px">A useful analogy: a DoS attack is like a thousand people queueing at a fast-food counter who never order anything. A DDoS attack comes from many sources at once, often a botnet of hijacked devices.</p></div>
+<div class="panel"><h3>Assignment questions</h3><ul class="tight"><li>How does a DDoS attack differ from an intrusion?</li><li>If a DDoS attack has happened, has an intrusion definitely happened too?</li><li>How common are DDoS attacks?</li></ul><h3 style="margin-top:16px">Pairing with cases</h3><p class="mini">With two sessions, discuss the case in the first and run the simulation in the second. Suitable cases are the iPremier case (HBS 601-114/115/116, or the graphic-novel version 609-092/093/094) and chapters 10–11 of <i>The Adventures of an IT Leader</i>. Both cases put the same three options to their protagonists.</p></div>
+<div class="panel warn"><h3>Inconsistencies in the note</h3><ul class="tight"><li><b>Statement time:</b> one section suggests about 5 minutes and the screen guide says 2. Announce one limit before play; 4–5 minutes is realistic.</li><li><b>Spelling:</b> the note gives Carney's first name as both “Linda” and “Lynda”.</li><li><b>Appendix references:</b> the survey wording is in Appendix B, not C as one page says.</li><li><b>Asynchronous play:</b> consider opening “Prepare only” early so students do the tutorial before their timer starts.</li></ul></div>
+</div>
+<h3 style="margin-top:26px">What students should leave with</h3>
+<p style="max-width:80ch">The big lesson is about second-order learning. Saying what you would do is easy; doing it in real time is hard. That gap is why companies keep repeating each other's mistakes, and it isn't simply incompetence. The attack ends without a clear answer. Disclosure is so painful because a company has to tell the public that something bad happened without knowing exactly what. Breaches often come to light only when stolen data turns up for sale.</p>
+<p class="mini" style="margin-top:14px">Summarised from the teaching note for IT Management Simulation: Cyber Attack! (HBP 8691, revised February 5, 2021), for the licensed instructor's own preparation. Debrief slides are HBP 8692, under Facilitator Materials.</p>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const E={
+ coinc:{s:'H1',t:'Everything is happening at once; that is too much to be a coincidence.',src:'Chandler (A)'},
+ defeat:{s:'H1',t:'The DDoS beat ORC’s defences, which looks like skilled attackers.',src:'Chandler (A)'},
+ noev:{s:'H2',t:'There is no actual evidence of intrusion, and DDoS attacks are routine.',src:'Background facts'},
+ pwd:{s:'H1',t:'A password that would open internal systems may have been obtained by a social-engineering phone call.',src:'Carney (E)'},
+ jensen:{s:'H2',t:'Jensen says he has seen this same fulfillment failure before, with no hackers involved.',src:'Jensen (F)'},
+ netcomp:{s:'H1',t:'Ripley thinks the attack targeted a network component, a sign of sophistication.',src:'Ripley (G, H)'},
+ fix:{s:'H2',t:'Applying his theory (on a retry), Jensen gets fulfillment running again.',src:'Jensen (Q)'},
+ flaw:{s:'H1',t:'Wang has found security flaws, recently introduced by a vendor update, that intruders could have used.',src:'Wang (O, P)'}
+};
+const S=[
+ {k:'0–2 min',n:'Chandler’s report',who:'Ted Chandler calls at 5:23 a.m. Seattle time',add:['coinc','defeat','noev'],neg:[],d:'The website is down from a DDoS attack, the defences seem to have failed, and taunting “Hee, hee, hee…” emails arrive about once a second. Fulfillment systems have also crashed, which a DDoS alone would not explain.',tp:'The core question is set: has there been an intrusion that puts customer data at risk?'},
+ {k:'First call',n:'Wang or Gupta',who:'The student chooses whom to ring first',add:[],neg:[],d:'Hao Wang (security) or Gupta (chief scientist) warns that an emergency shutdown destroys diagnostic data, locks the security staff out, and risks corrupting files.',tp:'Best first call: Wang or Gupta, before the CEO, so Bradley knows something before briefing her.'},
+ {k:'Distractions',n:'Kahn, Lowe, Carney',who:'Chief counsel panics; Jim Lowe talks about blame',add:['pwd'],neg:[],d:'Paul Kahn pushes for a shutdown so ORC can later show it acted forcefully. Jim Lowe urges planning who will get blamed. A call from an unknown number interrupts Lowe. Players who take it hear from Linda Carney that someone talked an executive assistant out of a key password.',tp:'Leave Lowe and take the call; players who stay with him get Carney’s information much later.'},
+ {k:'~Half-way',n:'Keith and Jensen fixes',who:'Uncoordinated proposals arrive',add:['jensen'],neg:[],d:'Ashley Keith (fulfillment operations, unaware of the DDoS) wants to reboot. Dave Jensen (fulfillment support) believes it is a known intermittent corrupted-transaction fault and wants to delete that transaction.',tp:'Both are premature while Wang and Ripley are diagnosing. Hold the fix for the conference call, minutes away.'},
+ {k:'Ripley call 1',n:'Vendor blocks access',who:'Ellen Ripley, investigating with the hosting vendor',add:['netcomp'],neg:[],d:'The hosting vendor will not give Ripley access to its network monitoring because the person who could is off shift. Her early read is that the attack hit a network component, which would suggest sophisticated attackers.',tp:'Note how a single expert’s guess temporarily strengthens H1.'},
+ {k:'CEO + counsel',n:'Binmore and Kahn',who:'Pressure to step aside; the analyst meeting looms',add:[],neg:[],d:'The CEO and Kahn question Bradley’s role and remind her of the afternoon analyst briefing. Bradley keeps charge. Two priorities now pull against each other: don’t alarm the market, and don’t make disclosures that later prove false.',tp:'This is where the statement-writing dilemma is born.'},
+ {k:'Ripley call 2',n:'Ripley reverses herself',who:'She has now seen the network analysis',add:[],neg:['netcomp','defeat'],d:'It was a shotgun attack on a wide range of addresses. ORC’s own servers held up; the hosting vendor’s less-defended network gear fell and took ORC down with it. The attack looks less sophisticated after all.',tp:'Two pieces of H1 evidence are negated. Ask the class who updated their beliefs.'},
+ {k:'Jensen retry',n:'Fulfillment restored',who:'The first attempt failed (J); a retry with a flag reset works (Q)',add:['fix'],neg:[],d:'Jensen’s success supports his theory that the crash was not caused by hackers. That supports H1*, though it does not prove it. In better paths this happens during the conference call, in coordination with the others.',tp:'Better paths approve Jensen in the call and score higher, even though fulfillment comes back slightly later.'},
+ {k:'Conference call',n:'Ask in the right order',who:'Bradley chairs the whole team',add:['flaw'],neg:['pwd'],d:'Wang reveals a vendor-update security flaw. In calmer calls, Ronald Buell (Wang’s team) admits he made the “social engineering” call himself, taking a shortcut that broke policy. Chaotic calls never give him room to speak.',tp:'The right question order is situation, then cause, then what we know, then what to do. Order creates the calm in which Buell speaks up.'},
+ {k:'20:00',n:'Attack over, truth unknown',who:'DDoS defeated, emails stopped by themselves, fulfillment back',add:[],neg:[],d:'Both hypotheses still have live evidence, and each has lost some. A careful player has to admit they cannot say with certainty what happened. Ripley recommends erasing and rebuilding because closing holes won’t remove a time bomb (S).',tp:'Uncertainty is the lesson. Take it straight into the survey and the disclosure dilemma.'}
+];
+let cur=0;
+const rail=document.getElementById('rail');
+rail.innerHTML=S.map((s,i)=>`<button role="tab" type="button" data-i="${i}"><small>${esc(s.k)}</small><span>${esc(s.n)}</span></button>`).join('');
+const render=()=>{
+ const s=S[cur];const shown=[],neg=new Set();
+ S.slice(0,cur+1).forEach(x=>{x.add.forEach(a=>shown.push(a));x.neg.forEach(n=>neg.add(n))});
+ const card=id=>`<div class="ev${neg.has(id)?' neg':''}${s.add.includes(id)||s.neg.includes(id)?' new':''}">${esc(E[id].t)}<span class="src">${esc(E[id].src)}</span></div>`;
+ document.getElementById('evH1').innerHTML=shown.filter(i=>E[i].s==='H1').map(card).join('')||'<p class="mini">Nothing yet.</p>';
+ document.getElementById('evH2').innerHTML=shown.filter(i=>E[i].s==='H2').map(card).join('')||'<p class="mini">Nothing yet.</p>';
+ document.getElementById('story').innerHTML=`<h3>${esc(s.n)}</h3><div class="who">${esc(s.k)} · ${esc(s.who)}</div><p>${esc(s.d)}</p><div class="teach"><b>Teaching point:</b> ${esc(s.tp)}</div>`;
+ const live=x=>shown.filter(i=>E[i].s===x&&!neg.has(i)).length;
+ document.getElementById('tally').textContent=`Stage ${cur+1} of ${S.length} · live evidence H1 ${live('H1')}, H1* ${live('H2')}`;
+ [...rail.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur?'step':'false'));
+ rail.children[cur].scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+ document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===S.length-1;
+};
+rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;render()}});
+document.getElementById('prev').onclick=()=>{if(cur>0){cur--;render()}};
+document.getElementById('next').onclick=()=>{if(cur<S.length-1){cur++;render()}};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;const r=document.getElementById('board').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight'&&cur<S.length-1){cur++;render()}if(e.key==='ArrowLeft'&&cur>0){cur--;render()}});
+render();
+
+const ST=[['Simulation Setup → “Set up a new run”','One live run at a time; the status bar counts earlier runs.'],['Choose the play mode','Standard (synchronous), Attack + Statement, or Attack Only.'],['Standard only: peers per student','Defaults to 3. Each statement gets the same number of reviews.'],['Set the duration: 20, 30 or 40 min','Defaults to 20. Longer also slows the text.'],['Check every student is in the run','Use “View Online Users”. This matters most for Standard because of peer review.'],['Status → open to TUTORIAL only','Students walk through the screens; the timer does not start.'],['Status → open to PREPARE only','Gives access to the Prepare page and org chart. Give them a few minutes.'],['Status → OPEN FOR PLAY','The timer starts now for everyone. Students take the first call from the Phone tab.'],['Announce the statement time limit','The statement step is untimed; set your own limit.'],['Standard only: “Advance Users” to peer review','Wait until everyone has submitted a statement.'],['Open Class Results and start the debrief','The person icon shows each student’s detail and the order they found facts; Copy to Clipboard exports the table.']];
+const KEY='cyberSimSteps';let done=[];try{done=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const stepsEl=document.getElementById('steps');
+stepsEl.innerHTML=ST.map((s,i)=>`<li><label><input type="checkbox" id="st${i}" ${done.includes(i)?'checked':''}><span class="t"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></span></label></li>`).join('');
+const save=()=>{done=[...stepsEl.querySelectorAll('input')].map((c,i)=>c.checked?i:-1).filter(i=>i>=0);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+stepsEl.addEventListener('change',save);
+document.getElementById('rst').onclick=()=>{stepsEl.querySelectorAll('input').forEach(c=>c.checked=false);save()};
+
+const G='var(--ok)',R='var(--red)',B='var(--blue)';
+const C=[['Jill Bradley','CTO, the student’s role','Six months in, in New York to present ORC as a mature tech firm to analysts.','var(--ink)'],['Ted Chandler','First caller','Reports the DDoS, the failed defences, the taunting emails and the fulfillment crash (A).',G],['Hao Wang','Head of security','Warns against a shutdown (B); investigates a flaw from a vendor update (O) but finds no clear sign it was exploited (P).',G],['Gupta','Chief scientist','The alternative first call, giving the same shutdown warning (B).',G],['Ellen Ripley','Investigator working with the hosting vendor','First reads the attack as targeted and sophisticated (G, H), then reverses (L, M). Explains that DDoS is not intrusion (I) and recommends a rebuild (S).',G],['Rachel Binmore','CEO','Protect the stock price (C); with Kahn, avoid false disclosures (K).',B],['Paul Kahn','Chief counsel','Panics and urges an emergency shutdown to protect data and show forceful action (D).',B],['Jim Lowe','Colleague','Pushes blame avoidance. Pure distraction: leave his call.',R],['Linda Carney','Unknown-number caller','Reports a suspicious call that got an executive assistant’s password (E).',G],['Ashley Keith','Fulfillment operations','Sees only fulfillment and wants a reboot. Say no.',R],['Dave Jensen','Fulfillment systems support','Has a known-fault theory (F). The first fix fails (J); the retry works (Q). Hold it for the call.',R],['Ronald Buell','Member of Wang’s team','Admits in calm calls that he made the “social engineering” call (R).',G],['Cole','Staff member','Reports that the emails stopped by themselves (N).',G]];
+document.getElementById('castGrid').innerHTML=C.map(c=>`<div class="p" style="--c:${c[3]}"><b>${esc(c[0])}</b><div class="r">${esc(c[1])}</div><p>${esc(c[2])}</p></div>`).join('');
+
+const RT=[['No shutdown at the start','Keep diagnosis possible'],['Call Wang','Experts before the CEO'],['Refuse Kahn’s shutdown','Note his concern, hold firm'],['Leave Lowe, take Carney','Gets fact E early'],['Keith: don’t reboot','No uncoordinated changes'],['Jensen: not yet (twice)','Bring it to the call'],['Call: situation → cause → what we know → actions','Buell speaks up']];
+document.getElementById('route').innerHTML=RT.map(r=>`<div class="stop"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('');
+const D=[['Order an emergency shutdown?','No','It looks forceful and cuts off access, and Kahn values that legally. But if data was stolen it is probably already gone: hackers rarely announce themselves until they have what they want. A shutdown removes the ability to diagnose, can destroy forensic data (or corrupt files if someone simply cuts the power), and you can’t shut down for every DDoS. If something drastic feels necessary, disconnecting from the internet is better, though even that hampers diagnosis.'],['Whom to call first?','Wang or Gupta','Consult the people most likely to understand what is happening, then brief the CEO with something solid. Prepared firms decide the call order in advance and rehearse it, though few keep their plans current.'],['How to treat Kahn?','Listen, don’t comply','The legal view matters: managers may be held to account later. But unrehearsed, panicked advice is a classic example of someone injecting themselves into a crisis unhelpfully.'],['How to treat Lowe?','Cut away','He adds nothing to the response. When the unknown number calls, take it; that is Carney, with fact E.'],['Approve Keith’s reboot?','No','Several people changing systems while others diagnose muddles cause and effect. If a shutdown has already been ordered, a reboot does little anyway.'],['Approve Jensen’s changes?','Not yet','His hypothesis deserves testing, but in coordination. Bring it to the conference call, minutes away, where the experts can comment.'],['How to run the conference call?','Diagnose first','Ask what the situation is, then whether it was hackers, then take an inventory of what is known, and only then ask what to do. Recall the CareGroup case, where Cisco’s team froze the network that staff had been frantically changing. Orderly calls bring fewer arguments, a higher score, and Buell’s confession.']];
+document.getElementById('decisions').innerHTML=D.map((d,i)=>`<details${i===0?' open':''}><summary><span>${i+1}. ${esc(d[0])}</span><span class="tag">${esc(d[1])}</span></summary><div class="bd"><p>${esc(d[2])}</p></div></details>`).join('');
+
+const CAT={1:'Basic fact',2:'Priority',3:'Hypothesis',4:'Belief revision'};
+const I=[['A','Chandler',1,'Website down from a DDoS that beat the defences; fulfillment also crashed for no obvious reason; “Hee, hee, hee” emails arrive every second, signalling a malicious actor.'],['B','Wang / Gupta',2,'Diagnosis is a top priority and needs systems left running; a shutdown risks file corruption.'],['C','Binmore',2,'Protecting the stock price matters.'],['D','Kahn',2,'Protect customer information; a total shutdown would stop further data loss.'],['E','Carney',3,'An executive assistant got what looks like a social-engineering call for a powerful password, which is possible evidence of intrusion.'],['F','Jensen',3,'The crash is a known, intermittent corrupted-transaction fault, not hackers; deleting that transaction should fix it.'],['G','Ripley',3,'The attack seems aimed at something other than the server, perhaps a network component.'],['H','Ripley',3,'The attack looks sophisticated, not the work of kids.'],['I','Ripley',1,'A DDoS does not imply an intrusion; they are separate things.'],['J','Jensen',4,'His first fix (deleting the transaction) did not work.'],['K','Kahn + Binmore',2,'No false or illegal disclosures at the analyst meeting.'],['L','Ripley',4,'It was a broad attack on many addresses, not a targeted one, so it is more likely kids or pranksters.'],['M','Ripley',1,'ORC’s DDoS defences did work; the vendor’s network gear failed and took the site down.'],['N','Cole',1,'The emails stopped on their own.'],['O','Wang',3,'A vendor software upgrade last week may have opened a security flaw, a possible way in.'],['P','Wang',4,'There is no clear evidence the flaw was exploited, just the usual suspicious-looking signs.'],['Q','Jensen',4,'Retrying the fix with a flag reset restored fulfillment, which makes hackers less likely as the cause.'],['R','Buell',4,'The “social engineering” call was Buell himself, undermining a key sign of intrusion.'],['S','Ripley',1,'Closing known holes won’t remove a time bomb, so she recommends erasing and rebuilding.']];
+let fc=0;
+const fl=document.getElementById('filters');
+const drawF=()=>{fl.innerHTML=[0,1,2,3,4].map(c=>`<button type="button" data-c="${c}" aria-pressed="${fc===c}">${c?esc(CAT[c]):'All 19'} (${c?I.filter(x=>x[2]===c).length:19})</button>`).join('');
+document.getElementById('cards').innerHTML=I.filter(x=>!fc||x[2]===fc).map(x=>`<div class="ci"><div class="L">${x[0]}</div><div><div class="m">${esc(x[1])} · ${esc(CAT[x[2]])}</div><p>${esc(x[3])}</p></div></div>`).join('')};
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){fc=+b.dataset.c;drawF()}});
+drawF();
+
+const DB={
+d45:`<div class="tl"><div style="flex:15;background:var(--ink)">Good practices 15</div><div style="flex:10;background:var(--red)">Intrusion? 10</div><div style="flex:5;background:var(--blue)">Prep 5</div><div style="flex:15;background:#5b6670">Statements 15</div><div style="flex:3;background:var(--ok)">Wrap</div></div>
+<div class="blk"><div class="mins">15<small>minutes</small></div><div><b>Open with good practices.</b> Ask a high scorer to volunteer, then cold-call a low scorer if needed. Start Board 1.<div class="q">To a high scorer: how did you manage the attack, what did you do well, and what was your approach?</div><div class="q">To a low scorer: how did you manage it, and where do you think it went wrong?</div>If points are missing, probe: was an immediate shutdown wise? How did you handle Kahn? Lowe? Keith’s reboot? Jensen’s fix? How did you run the conference call?</div></div>
+<div class="blk"><div class="mins">10<small>minutes</small></div><div><b>Intrusion or not?</b> Show the spread of answers to Survey 1.<div class="q">Who thinks there was an intrusion and data breach? Who doesn’t, and why?</div>Students will find they hold different facts. If nobody raises it, ask what they made of Carney’s mystery caller; someone will counter that it was Buell. Then draw the two-column H1 vs H1* table on the board and fill it in from what they say (use the evidence board above as your answer key).</div></div>
+<div class="blk"><div class="mins">5<small>minutes</small></div><div><b>The value of preparation.</b><div class="q">Would this have gone better if ORC had planned and rehearsed its response?</div>Expected answers: Bradley would have known whom to call first; Kahn would have been calmer; Lowe wouldn’t have got through; Keith and Jensen would have known to coordinate; the call would have had a structure. Add “prepare and rehearse” to Board 1.</div></div>
+<div class="blk"><div class="mins">15<small>minutes</small></div><div><b>External statements.</b> From Class Results, project statements rated “Very likely” to cause a sell-off or legal trouble.<div class="q">What is the problem with this statement? Why did peers rate it this way?</div>Then show some rated “Not at all likely”.<div class="q">What do you like about this one?</div>Turn their points into Board 2.</div></div>
+<div class="blk" style="border:0"><div class="mins">2–3<small>minutes</small></div><div><b>Wrap up.</b> Go back to both boards and add anything important that is missing.</div></div>`,
+d30:`<div class="tl"><div style="flex:3;background:var(--ink)">Slides 3</div><div style="flex:10;background:var(--red)">Principles 10</div><div style="flex:5;background:var(--blue)">Prep 5</div><div style="flex:10;background:#5b6670">Statements ~10</div><div style="flex:2;background:var(--ok)">Wrap</div></div>
+<div class="blk"><div class="mins">3<small>minutes</small></div><div><b>Present rather than elicit.</b> Show slide 1 of the debrief deck (HBP 8692): the facts that could be collected. Point to the stolen password and ask whether it really is a fact; make sure everyone learns that Buell confessed in some paths. Show slide 2 and point out the two pieces of negated evidence: some players managed the event in ways that revealed more, and scored better.</div></div>
+<div class="blk"><div class="mins">10<small>minutes</small></div><div><div class="q">What principles of good crisis management would have helped here? Those of you who uncovered Buell, what did you do?</div></div></div>
+<div class="blk"><div class="mins">5<small>minutes</small></div><div><b>The value of preparation</b> (same prompt as the 45-minute plan).</div></div>
+<div class="blk" style="border:0"><div class="mins">~10<small>minutes</small></div><div><b>External communications</b>, keeping 2 minutes to wrap up with the deck’s last two slides. End by projecting Class Results so students can celebrate or groan.</div></div>`,
+dx:`<div class="blk"><div class="mins">+</div><div><b>Disclosure without understanding.</b><div class="q">We still don’t know what happened, and many real companies never find out. What can you say publicly about an event you must disclose but don’t understand? How does not knowing affect your willingness to disclose?</div>The insight: breaches often surface only when stolen data appears for sale outside the company. Admitting a breach you can’t explain makes you look negligent, which hurts your reputation and carries legal risk.</div></div>
+<div class="blk"><div class="mins">+5</div><div><b>Priorities</b>, when disagreements turn out to be about priorities.<div class="q">What are your priorities in a situation like this, and which matter most?</div>The list: figure out what’s happening; protect customer data; get the business running; protect the stock price; keep it legal; don’t get blamed. Students usually agree on data and undervalue diagnosis. Counter with two points: you can’t prevent a repeat of something you don’t understand, and you can’t disclose properly without knowing what happened.</div></div>
+<div class="blk" style="border:0"><div class="mins">+</div><div><b>What to do next.</b> Debate the three Survey 2 options (shut down and rebuild, mirror site, keep investigating). Make the point that the best option depends on how likely each student thinks an intrusion is.</div></div>`};
+const dp=document.getElementById('dpanel'),dt=document.getElementById('dtabs');
+const showD=k=>{dp.innerHTML=DB[k];dt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.d===k))};
+dt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showD(b.dataset.d)});
+showD('d45');
+}
+</script>
+</body>
+</html>
